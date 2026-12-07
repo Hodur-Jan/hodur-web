@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HODUR | Fotodokumentace FVE</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101820;
+  color: #fff;
+}
+
+header {
+  background: #172936;
+  padding: 28px 18px;
+  text-align: center;
+  border-bottom: 3px solid #e65336;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 25px;
+}
+
+header p {
+  margin: 0;
+  color: #bdcbd3;
+  font-size: 14px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px 16px;
+}
+
+h2 {
+  font-size: 19px;
+  margin-bottom: 20px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #1c2b36;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #354651;
+}
+
+.card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+
+.card-content {
+  padding: 16px;
+}
+
+.card h3 {
+  color: #f16a49;
+  margin: 0 0 9px;
+  font-size: 17px;
+}
+
+.card p {
+  color: #d3dce1;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #aab8c0;
+  font-size: 13px;
+}
+
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.94);
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+#lightbox img {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+#lightbox span {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  font-size: 38px;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>HODUR – ELEKTRO</h1>
+  <p>Fotodokumentace revize fotovoltaické elektrárny</p>
+  <p>Technologie Victron Energy</p>
+</header>
+
+<main>
+<h2>Fotodokumentace – FVE</h2>
+
+<div class="gallery">
+
+<div class="card">
+<img src="IMG_4802.jpeg" alt="Bateriové úložiště" onclick="showImage(this)">
+<div class="card-content">
+<h3>Foto 4802</h3>
+<p>Bateriové úložiště Pylontech.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="IMG_4813.jpeg" alt="DC ochranný rozpojovací box" onclick="showImage(this)">
+<div class="card-content">
+<h3>Foto 4813</h3>
+<p>DC ochranný rozpojovací box.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="IMG_4814.jpeg" alt="Sestava střídačů Victron" onclick="showImage(this)">
+<div class="card-content">
+<h3>Foto 4814</h3>
+<p>Celkový pohled na sestavu tří střídačů Victron Energy.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="IMG_4815.jpeg" alt="Rozvaděč FVE" onclick="showImage(this)">
+<div class="card-content">
+<h3>Foto 4815</h3>
+<p>Rozvaděč s ovládáním FVE.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="IMG_4821.jpeg" alt="Měření impedance střídače 1" onclick="showImage(this)">
+<div class="card-content">
+<h3>Foto 4821</h3>
+<p>Měření impedance smyčky na výstupu střídače č. 1.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="IMG_4825.jpeg" alt="Měření impedance střídače 2" onclick="showImage(this)">
+<div class="card-content">
+<h3>Foto 4825</h3>
+<p>Měření impedance smyčky na výstupu střídače č. 2.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="IMG_4829.jpeg" alt="Měření impedance střídače 3" onclick="showImage(this)">
+<div class="card-content">
+<h3>Foto 4829</h3>
+<p>Měření impedance smyčky na výstupu střídače č. 3.</p>
+</div>
+</div>
+
+</div>
+</main>
+
+<footer>
+HODUR – Elektroinstalace, revize a FVE
+</footer>
+
+<div id="lightbox" onclick="closeImage()">
+<span>&times;</span>
+<img id="largeImage" alt="Zvětšená fotografie">
+</div>
+
+<script>
+function showImage(img) {
+  document.getElementById("largeImage").src = img.src;
+  document.getElementById("lightbox").style.display = "flex";
+}
+
+function closeImage() {
+  document.getElementById("lightbox").style.display = "none";
+}
+</script>
+
+</body>
+</html>
